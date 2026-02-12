@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Check ⚡</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@dotlottie/player-component@2.7.1/dist/dotlottie-player.mjs" type="module"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&display=swap');
+        body { background: #050505; color: #fff; font-family: 'Space Grotesk', sans-serif; overflow: hidden; }
+        .screen { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #050505 100%); }
+        .active { display: flex !important; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 32px; padding: 2.5rem; width: 90%; max-width: 420px; box-shadow: 0 0 50px rgba(139, 92, 246, 0.15); }
+        .btn-genz { background: linear-gradient(90deg, #8b5cf6, #ec4899); padding: 1rem; border-radius: 16px; font-weight: 700; margin-top: 12px; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); width: 100%; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-genz:hover { transform: scale(1.05) translateY(-5px); box-shadow: 0 15px 30px rgba(236, 72, 153, 0.4); }
+        #pet { position: fixed; pointer-events: none; z-index: 100; filter: drop-shadow(0 0 15px #ec4899); }
+    </style>
+</head>
+<body>
+
+    <div id="pet">
+        <dotlottie-player src="https://lottie.host/804043b4-4b52-474c-876a-c21d03378546/nI6iS47J2x.json" background="transparent" speed="2" style="width: 80px; height: 80px;" loop autoplay></dotlottie-player>
+    </div>
+
+    <div id="s-intro" class="screen active">
+        <div class="glass text-center">
+            <dotlottie-player src="https://lottie.host/82548810-7460-4923-9993-979920194095/E73K5O8YI1.json" speed="1" style="width: 220px; height: 220px; margin: auto;" loop autoplay></dotlottie-player>
+            <h1 class="text-4xl font-bold mt-6 bg-gradient-to-r from-violet-400 to-pink-400 bg-clip-text text-transparent italic">NO CAP ONLY FACTS. 🧢</h1>
+            <p class="text-gray-400 mt-3 text-sm tracking-wide">Ready for the ultimate vibe check? <br> Sach bolna, delulu mat banna!</p>
+            <button onclick="go('s-intro', 's-main')" class="btn-genz mt-8">Let's Gooo! 🔥</button>
+        </div>
+    </div>
+
+    <div id="s-main" class="screen">
+        <h2 class="text-3xl font-bold mb-8 text-center px-4">Tera mere saath <span class="text-pink-500">Scene</span> kya hai? 🤨</h2>
+        <div class="w-full max-w-xs space-y-3">
+            <button onclick="branch('Bestie', 'q-bestie')" class="btn-genz">Day One / Bestie 🤜🤛</button>
+            <button onclick="branch('Situationship', 'q-sit')" class="btn-genz">Situationship? 🍬</button>
+            <button onclick="branch('Husband', 'q-husband')" class="btn-rel btn-genz border-2 border-yellow-500">End Game / Husband 💍</button>
+            <button onclick="branch('Pookie', 'q-pookie')" class="btn-genz">You're My Pookie 🎀</button>
+        </div>
+    </div>
+
+    <div id="q-bestie" class="screen">
+        <h2 class="text-2xl font-bold mb-6 text-center italic">Bestie? Matlb kitna depth hai?</h2>
+        <button onclick="finish('Bestie: 4AM Friend')" class="btn-genz">4 AM Friend (Safe Space) ❤️</button>
+        <button onclick="finish('Bestie: Crime Partner')" class="btn-genz">Crime Partner (Chaos) 😈</button>
+    </div>
+
+    <div id="q-sit" class="screen">
+        <h2 class="text-2xl font-bold mb-6 text-center italic">Situationship? Confusion kyun hai? 💀</h2>
+        <button onclick="finish('Sit: Its Complicated')" class="btn-genz">It's Complicated 😵‍💫</button>
+        <button onclick="finish('Sit: Lowkey Obsessed')" class="btn-genz">Lowkey Obsessed 🫣</button>
+    </div>
+
+    <div id="q-husband" class="screen">
+        <h2 class="text-2xl font-bold mb-6 text-center italic">Direct End Game? Shadi ka plan? 💒</h2>
+        <button onclick="finish('EndGame: Mandap ready')" class="btn-genz">Mandap Ready Karo! 🥂</button>
+        <button onclick="finish('EndGame: Rishta Pakka')" class="btn-genz">Mummy Maan Gayi! ✨</button>
+    </div>
+
+    <div id="q-pookie" class="screen">
+        <h2 class="text-2xl font-bold mb-6 text-center italic">Pookie coding? Kitna cute? 🎀</h2>
+        <button onclick="finish('Pookie: Maximum')" class="btn-genz">Infinity/10 Cute 🍭</button>
+    </div>
+
+    <div id="final" class="screen">
+        <div id="final-anim"></div>
+        <h1 id="final-msg" class="text-5xl font-black mt-6 italic text-center px-4 uppercase tracking-tighter"></h1>
+        <p class="text-gray-500 mt-4 font-bold">SAVED TO THE CLOUD. ☁️</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        // Smooth Cursor Follow
+        const pet = document.getElementById('pet');
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(pet, { x: e.clientX - 40, y: e.clientY - 40, duration: 0.6, ease: "power2.out" });
+        });
+
+        function go(from, to) {
+            const f = document.getElementById(from);
+            const t = document.getElementById(to);
+            gsap.to(f, { opacity: 0, y: -50, filter: "blur(10px)", duration: 0.5, onComplete: () => {
+                f.classList.remove('active');
+                t.classList.add('active');
+                gsap.fromTo(t, { opacity: 0, y: 50, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6 });
+            }});
+        }
+
+        let currentChoice = "";
+        function branch(choice, nextId) {
+            currentChoice = choice;
+            go('s-main', nextId);
+        }
+
+        function finish(detail) {
+            const fAnim = document.getElementById('final-anim');
+            const fMsg = document.getElementById('final-msg');
+
+            // Send to your Formspree ID: mojnejbv
+            fetch("https://formspree.io/f/mojnejbv", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ Vibe: currentChoice, Detail: detail })
+            });
+
+            if(currentChoice === 'Husband' || currentChoice === 'Pookie') {
+                fAnim.innerHTML = '<dotlottie-player src="https://lottie.host/8e895780-8452-4048-9f3b-63806f3583ec/G8QeQ9N7T0.json" speed="1" style="width: 350px; height: 350px;" loop autoplay></dotlottie-player>';
+                fMsg.innerText = "Slayyy! Wedding Bells! 💍";
+                confetti({ particleCount: 250, spread: 120, colors: ['#8b5cf6', '#ec4899', '#ffffff'] });
+            } else {
+                fAnim.innerHTML = '<dotlottie-player src="https://lottie.host/7900b462-8e10-449e-862d-0ee568195e22/S6nI0qO0pZ.json" speed="1" style="width: 300px; height: 300px;" loop autoplay></dotlottie-player>';
+                fMsg.innerText = "Real Recognize Real! 🤝";
+                confetti({ particleCount: 100, spread: 50 });
+            }
+            go(document.querySelector('.screen.active').id, 'final');
+        }
+    </script>
+</body>
+</html>
